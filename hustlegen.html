@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HustleGen ZA • Generate & Earn Real Money 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .card-hover { transition: all 0.3s; }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+    .tab-btn.active { color: rgb(250 204 21); border-bottom: 3px solid rgb(250 204 21); }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200 min-h-screen">
+
+  <nav class="border-b border-zinc-800 bg-zinc-900 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">💰</span>
+        <h1 class="text-2xl font-bold tracking-tight">HustleGen ZA</h1>
+      </div>
+      <div class="flex gap-8 text-sm font-medium">
+        <button onclick="showTab(0)" class="tab-btn active pb-1">Generate Hustles</button>
+        <button onclick="showTab(1)" class="tab-btn pb-1">My Hustles</button>
+        <button onclick="showTab(2)" class="tab-btn pb-1">Affiliate Resources</button>
+      </div>
+      <button onclick="showUpgradeModal()" class="bg-yellow-400 hover:bg-yellow-300 text-zinc-950 px-6 py-2.5 rounded-2xl font-semibold flex items-center gap-2">
+        <i class="fas fa-crown"></i> Go Pro R49/mo
+      </button>
+    </div>
+  </nav>
+
+  <!-- TAB 0: GENERATE -->
+  <div id="tab-0" class="tab max-w-6xl mx-auto px-6 py-10">
+    <div class="text-center mb-12">
+      <h2 class="text-5xl font-bold mb-3">The app that <span class="text-yellow-400">generates money</span> for South Africans</h2>
+      <p class="text-xl text-zinc-400 max-w-2xl mx-auto">Tell me your skills, time & capital → I give you 3 real hustles + affiliate links so you earn while they buy.</p>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-8">
+      <!-- FORM -->
+      <div class="md:col-span-4 bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
+        <h3 class="font-semibold text-lg mb-6">Your profile</h3>
+        
+        <div class="mb-6">
+          <label class="block text-sm mb-2">City / Area</label>
+          <select id="city" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-4 py-3 text-white">
+            <option value="Johannesburg">Johannesburg (default)</option>
+            <option value="Cape Town">Cape Town</option>
+            <option value="Durban">Durban</option>
+            <option value="Pretoria">Pretoria</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-sm mb-2">Skills (pick all that apply)</label>
+          <div class="grid grid-cols-2 gap-3 text-sm" id="skills-list"></div>
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-sm mb-2">Hours per week available</label>
+          <input type="range" id="hours" min="5" max="40" value="15" class="w-full accent-yellow-400">
+          <div class="flex justify-between text-xs text-zinc-400">
+            <span>5h</span><span id="hours-val" class="font-medium">15 hours</span><span>40h</span>
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <label class="block text-sm mb-2">Starting capital</label>
+          <select id="capital" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-4 py-3 text-white">
+            <option value="low">None / Under R500</option>
+            <option value="medium" selected>R500 – R10,000</option>
+            <option value="high">R10,000+</option>
+          </select>
+        </div>
+
+        <button onclick="generateHustles()" 
+          class="w-full bg-yellow-400 hover:bg-yellow-300 text-zinc-950 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-3">
+          <i class="fas fa-magic"></i> GENERATE MY HUSTLES
+        </button>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="results" class="md:col-span-8 space-y-8"></div>
+    </div>
+  </div>
+
+  <!-- TAB 1: MY HUSTLES -->
+  <div id="tab-1" class="tab hidden max-w-6xl mx-auto px-6 py-10">
+    <h2 class="text-3xl font-bold mb-8">My Saved Hustles</h2>
+    <div id="saved-list" class="grid md:grid-cols-2 gap-6"></div>
+  </div>
+
+  <!-- TAB 2: AFFILIATE RESOURCES -->
+  <div id="tab-2" class="tab hidden max-w-6xl mx-auto px-6 py-10">
+    <div class="text-center mb-12">
+      <h2 class="text-5xl font-bold mb-3">Earn passive income from every user</h2>
+      <p class="text-xl text-zinc-400">Sign up free → replace placeholder links → you earn on every supply purchase.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-8">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="text-4xl">🇨🇳</span>
+          <div>
+            <h3 class="text-2xl font-bold">AliExpress Affiliate</h3>
+            <p class="text-emerald-400 text-sm">3-8% on solar, washers, gadgets • Best for all hustles</p>
+          </div>
+        </div>
+        <a href="https://portals.aliexpress.com/" target="_blank" class="block w-full bg-white text-zinc-950 py-4 rounded-2xl font-bold text-center hover:bg-yellow-300 transition">JOIN FREE (2 min)</a>
+      </div>
+
+      <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-8">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="text-4xl">🇿🇦</span>
+          <div>
+            <h3 class="text-2xl font-bold">OfferForge (Local ZA)</h3>
+            <p class="text-emerald-400 text-sm">ZAR payouts • Takealot, fashion, services</p>
+          </div>
+        </div>
+        <a href="https://offerforge.com/affiliates/" target="_blank" class="block w-full bg-white text-zinc-950 py-4 rounded-2xl font-bold text-center hover:bg-yellow-300 transition">JOIN FREE</a>
+      </div>
+
+      <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-8">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="text-4xl">🇿🇦</span>
+          <div>
+            <h3 class="text-2xl font-bold">AdMarula</h3>
+            <p class="text-emerald-400 text-sm">Pure South African brands</p>
+          </div>
+        </div>
+        <a href="https://admarula.com/publishers/" target="_blank" class="block w-full bg-white text-zinc-950 py-4 rounded-2xl font-bold text-center hover:bg-yellow-300 transition">JOIN FREE</a>
+      </div>
+
+      <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-8">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="text-4xl">🌐</span>
+          <div>
+            <h3 class="text-2xl font-bold">HOSTAFRICA Hosting</h3>
+            <p class="text-emerald-400 text-sm">Recurring 5-20% for life</p>
+          </div>
+        </div>
+        <a href="https://hostafrica.co.za/affiliate-programme/" target="_blank" class="block w-full bg-white text-zinc-950 py-4 rounded-2xl font-bold text-center hover:bg-yellow-300 transition">JOIN FREE</a>
+      </div>
+    </div>
+
+    <div class="mt-12 p-8 bg-gradient-to-br from-yellow-400/10 to-transparent border border-yellow-400/30 rounded-3xl text-sm">
+      <p class="font-medium mb-3">How to start earning today:</p>
+      <ol class="list-decimal pl-6 space-y-3">
+        <li>Click the JOIN buttons above (all free)</li>
+        <li>Get your personal affiliate links</li>
+        <li>Open this file → search for <code>portals.aliexpress.com</code> etc. → replace with YOUR links</li>
+        <li>Re-upload to Netlify → every click now pays YOU</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- UPGRADE MODAL -->
+  <div id="upgrade-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+    <div class="bg-zinc-900 border border-yellow-400 rounded-3xl max-w-md w-full mx-4 p-8">
+      <h3 class="text-2xl font-bold mb-6">Go Pro – R49/month</h3>
+      <ul class="space-y-4 mb-8 text-sm">
+        <li class="flex gap-3"><i class="fas fa-check text-green-400"></i> Unlimited generations</li>
+        <li class="flex gap-3"><i class="fas fa-check text-green-400"></i> Download full PDF business plans</li>
+        <li class="flex gap-3"><i class="fas fa-check text-green-400"></i> Remove branding</li>
+        <li class="flex gap-3"><i class="fas fa-check text-green-400"></i> Your own custom domain</li>
+      </ul>
+      <button onclick="alert('PayFast/Stripe link goes here in your final version!')" 
+        class="w-full bg-yellow-400 text-zinc-950 py-4 rounded-2xl font-bold">Start 7-day free trial</button>
+    </div>
+  </div>
+
+  <script>
+    // Tailwind
+    function init() { tailwind.config = { content: ["*"] } }
+    init()
+
+    const allSkills = ["Driving", "Cooking", "Tech/IT", "Sales", "Creative/Design", "Fitness", "Tutoring", "Handyman", "Social Media", "Languages"];
+
+    function populateSkills() {
+      const container = document.getElementById("skills-list");
+      container.innerHTML = allSkills.map(skill => `
+        <label class="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 p-3 rounded-2xl cursor-pointer transition-colors">
+          <input type="checkbox" value="${skill}" class="accent-yellow-400 w-5 h-5">
+          <span>${skill}</span>
+        </label>
+      `).join('');
+    }
+
+    const hustlesDB = [
+      {
+        title: "Jozi Mobile Car Wash & Detailing",
+        desc: "Drive around Sandton, Fourways & Rosebank estates. Weekend warriors pay premium.",
+        minEarn: 8500, maxEarn: 18500,
+        startupMin: 1200, startupMax: 4500,
+        gear: [
+          {name: "Portable Pressure Washer", link: "https://portals.aliexpress.com/", note: "3-8% commission"},
+          {name: "Eco Detailing Kit", link: "https://offerforge.com/affiliates/", note: "Local ZA"}
+        ],
+        steps: ["Buy washer on Marketplace", "Print flyers", "Target estates via WhatsApp"]
+      },
+      {
+        title: "Solar Power Bank & Lantern Reseller",
+        desc: "Buy bulk, sell in townships & during loadshedding spikes. Insane 2026 demand.",
+        minEarn: 6500, maxEarn: 14000,
+        startupMin: 3000, startupMax: 8000,
+        gear: [
+          {name: "Solar Lantern + Power Bank (100pcs)", link: "https://portals.aliexpress.com/", note: "3-8%"},
+          {name: "Portable Solar Generator", link: "https://hostafrica.co.za/affiliate-programme/", note: "Recurring"}
+        ],
+        steps: ["Source from China Town", "Sell at taxi ranks", "Facebook Marketplace"]
+      },
+      {
+        title: "Spaza Delivery Rider (Bike/eBike)",
+        desc: "Partner with local spaza shops in your area for same-hour delivery.",
+        minEarn: 7200, maxEarn: 16200,
+        startupMin: 800, startupMax: 3500,
+        gear: [
+          {name: "Delivery Bag & Helmet", link: "https://offerforge.com/affiliates/", note: "Local"},
+          {name: "Cheap eBike Upgrade Kit", link: "https://portals.aliexpress.com/", note: "3-8%"}
+        ],
+        steps: ["Talk to 5 spaza owners", "Use WhatsApp Business", "Charge R15–R30 per delivery"]
+      }
+    ];
+
+    let savedHustles = JSON.parse(localStorage.getItem("savedHustles")) || [];
+
+    function getSelectedSkills() {
+      return Array.from(document.querySelectorAll('#skills-list input:checked')).map(cb => cb.value);
+    }
+
+    function generateHustles() {
+      const city = document.getElementById("city").value;
+      const skills = getSelectedSkills();
+      const hours = parseInt(document.getElementById("hours").value);
+      const capital = document.getElementById("capital").value;
+
+      let scored = hustlesDB.map(h => {
+        let score = 0;
+        if (h.steps && skills.some(s => h.title.toLowerCase().includes(s.toLowerCase()))) score += 30;
+        if (hours > 15) score += 20;
+        if (capital === "high") score += 25;
+        return { ...h, score };
+      });
+
+      scored.sort((a,b) => b.score - a.score);
+      const top3 = scored.slice(0, 3);
+
+      renderResults(top3, city);
+    }
+
+    function renderResults(hustles, city) {
+      const container = document.getElementById("results");
+      container.innerHTML = hustles.map(h => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 card-hover">
+          <div class="flex justify-between items-start mb-4">
+            <h3 class="text-2xl font-bold">${h.title}</h3>
+            <span class="bg-emerald-400 text-zinc-950 px-5 py-1 rounded-full text-sm font-bold">R${h.minEarn.toLocaleString()}–R${h.maxEarn.toLocaleString()}/mo</span>
+          </div>
+          <p class="text-zinc-400 mb-6">${h.desc}</p>
+
+          <!-- AFFILIATE SECTION -->
+          <div class="bg-zinc-950 border border-zinc-700 rounded-2xl p-6 mb-8">
+            <div class="flex items-center gap-2 mb-4">
+              <i class="fas fa-link text-yellow-400"></i>
+              <h4 class="font-semibold">💰 Earn while they buy – Affiliate links</h4>
+            </div>
+            <div class="space-y-4 text-sm">
+              ${h.gear.map(g => `
+                <div class="flex justify-between items-center py-3 border-b border-zinc-800 last:border-0">
+                  <span class="font-medium">${g.name}</span>
+                  <a href="${g.link}" target="_blank" class="text-yellow-400 hover:underline flex items-center gap-2 text-xs">
+                    Buy now → <span class="opacity-70">${g.note}</span>
+                  </a>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-3 mb-8 text-sm">
+            ${h.steps.map(step => `<div class="flex gap-3"><i class="fas fa-check text-green-400 mt-0.5"></i><span>${step}</span></div>`).join('')}
+          </div>
+
+          <div class="flex gap-3">
+            <button onclick="saveHustle(${JSON.stringify(h).replace(/"/g, '&quot;')})" 
+              class="flex-1 border border-zinc-700 hover:border-yellow-400 py-3 rounded-2xl font-medium">Save Hustle</button>
+            <button onclick="exportPDF(${JSON.stringify(h).replace(/"/g, '&quot;')}, '${city}')" 
+              class="flex-1 bg-yellow-400 hover:bg-yellow-300 text-zinc-950 py-3 rounded-2xl font-bold">Download PDF Plan</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveHustle(h) {
+      if (!savedHustles.find(s => s.title === h.title)) {
+        savedHustles.push(h);
+        localStorage.setItem("savedHustles", JSON.stringify(savedHustles));
+        alert("✅ Saved to My Hustles");
+        showTab(1);
+      }
+    }
+
+    function exportPDF(h, city) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFontSize(20);
+      doc.text(h.title, 20, 30);
+      doc.setFontSize(12);
+      doc.text(`Est. Monthly: R${h.minEarn} – R${h.maxEarn}`, 20, 50);
+      doc.text("Steps:", 20, 70);
+      h.steps.forEach((step,i) => doc.text(`${i+1}. ${step}`, 20, 85 + i*10));
+      doc.save(`${h.title.replace(/ /g,'-').toLowerCase()}.pdf`);
+    }
+
+    function renderSaved() {
+      const container = document.getElementById("saved-list");
+      container.innerHTML = savedHustles.length ? savedHustles.map(h => `
+        <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+          <h4 class="font-semibold text-lg">${h.title}</h4>
+          <p class="text-emerald-400">R${h.minEarn}–R${h.maxEarn}/mo</p>
+        </div>
+      `).join('') : `<p class="text-zinc-500 italic">No saved hustles yet. Generate some first!</p>`;
+    }
+
+    function showTab(n) {
+      document.querySelectorAll('.tab').forEach((t, i) => {
+        t.classList.toggle('hidden', i !== n);
+      });
+      document.querySelectorAll('.tab-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === n);
+      });
+      if (n === 1) renderSaved();
+    }
+
+    function showUpgradeModal() {
+      document.getElementById("upgrade-modal").classList.remove("hidden");
+    }
+
+    // Init everything
+    window.onload = () => {
+      populateSkills();
+      document.getElementById("hours").addEventListener("input", e => {
+        document.getElementById("hours-val").textContent = `${e.target.value} hours`;
+      });
+      showTab(0);   // Start on Generate tab
+    };
+  </script>
+</body>
+</html>
